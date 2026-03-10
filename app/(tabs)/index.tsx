@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { HelloWave } from '@/components/hello-wave';
 import MiComponente from '@/components/MiComponente';
@@ -10,52 +10,81 @@ import { ThemedView } from '@/components/themed-view';
 export default function HomeScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      // 1. Colores de encabezado más agresivos (Naranja/Negro)
+      headerBackgroundColor={{ light: '#D4FB79', dark: '#000000' }}
       headerImage={
         <Image
+          // 2. Si tienes otra imagen, cámbiala aquí. Si no, le aplicamos un estilo distinto
           source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+          style={styles.headerImageCustom}
         />
       }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">HOLA MUNDO MOVIL!</ThemedText>
-        <HelloWave />
+      
+      {/* 3. Contenedor principal con estilo de tarjeta */}
+      <ThemedView style={styles.mainCard}>
+        <ThemedView style={styles.headerRow}>
+          <ThemedText type="title" style={styles.pixelTitle}>TAP TAP ARENA</ThemedText>
+          <HelloWave />
+        </ThemedView>
+        
+        <ThemedText style={styles.description}>
+          Prepárate para el desafío. Ingresa tu nombre abajo y demuestra quién es el más rápido.
+        </ThemedText>
       </ThemedView>
 
-      <MiComponente />
+      {/* 4. Tu componente ahora vive dentro de una zona destacada */}
+      <View style={styles.actionZone}>
+        <MiComponente />
+      </View>
 
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-  miTexto: {
-    fontSize: 24,
-    color: 'blue',
-    fontWeight: 'bold',
-  },
-  miCaja: {
     justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#e0f7fa',
-    padding: 16,
-    borderRadius: 10,
-    marginBottom: 8,
+    gap: 12,
+    marginBottom: 10,
+  },
+  mainCard: {
+    marginTop: -20, // Efecto de superposición sobre el header
+    marginHorizontal: 16,
+    padding: 20,
+    borderRadius: 25,
+    backgroundColor: '#1A1A1A', // Fondo gris muy oscuro
+    borderWidth: 1,
+    borderColor: '#D4FB79', // Bordes neón
+    shadowColor: '#D4FB79',
+    shadowOpacity: 0.3,
+    shadowRadius: 15,
+    elevation: 10,
+  },
+  pixelTitle: {
+    fontSize: 28,
+    fontWeight: '900',
+    color: '#D4FB79', // Texto color Lima Neón
+    textTransform: 'uppercase',
+    letterSpacing: 2,
+  },
+  description: {
+    color: '#CCCCCC',
+    textAlign: 'center',
+    lineHeight: 22,
+    fontSize: 14,
+  },
+  actionZone: {
+    padding: 20,
+    marginTop: 10,
+  },
+  headerImageCustom: {
+    height: 200,
+    width: '100%',
+    bottom: 0,
+    position: 'absolute',
+    opacity: 0.8,
+    // Eliminamos el left: 0 para que pueda centrarse o cubrir más
   },
 });
